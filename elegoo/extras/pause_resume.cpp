@@ -562,7 +562,8 @@ void PauseResume::cmd_CANCEL_PRINT(std::shared_ptr<GCodeCommand> gcmd)
 void PauseResume::handle_cancel_request(std::shared_ptr<WebRequest> web_request)
 {
     SPDLOG_DEBUG("__func__:{} #1 ",__func__);
-    gcode->run_script("CANCEL_PRINT");
+    elegoo::common::SignalManager::get_instance().emit_signal("gcode:CANCEL_PRINT_REQUEST");
+    gcode->run_script_from_command("CANCEL_PRINT");
 }
 
 void PauseResume::handle_pause_request(std::shared_ptr<WebRequest> web_request)
